@@ -1,0 +1,102 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+.title {
+  color: #61dafb;
+  text-align: center;
+  font-size: 2.2em;
+  font-weight: 600;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  padding: 10px 10px;
+  text-transform: capitalize;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.infoContainer{
+  border: none;
+  border-bottom: 2px solid #61dafb;
+  border-radius: 10px 10px 0 0;
+  box-shadow: none;
+  background: linear-gradient(to right, #1a1a2e, #16213e);
+  margin-bottom: 20px;
+}
+
+.questionSet {
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  color: #ffffff;
+}
+
+.questionSet h2 {
+  color: #2980b9;
+  margin-top: 0;
+  color: #ffffff;
+}
+
+.infoItem {
+  margin-bottom: 10px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.infoLabel {
+  font-weight: bold;
+}
+
+.questionsTitle {
+  color: #0e6ac7;
+  border-top: 1px solid #bdc3c7;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+
+.question {
+  background-color: rgba(41, 128, 185, 0.15);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #3498db;
+  color: #ecf0f1;
+  transition: all 0.3s ease;
+}
+
+.questionGroup {
+  color: #ffffff;
+  opacity: 0.7;
+  font-weight: bold;
+  margin: 2px;
+}
+
+.questionMarks {
+  color: #01c836;
+  font-size: 8px;
+  opacity: 0.7;
+  font-weight: bold;
+  margin-left: 5px;
+  border: 1px solid #01c836;
+  border-radius: 4px;
+  padding: 2px 6px;
+  display: inline-block;
+}
+
+
+.questionContent {
+  margin-bottom: 8px;
+}
+
+.questionLabel {
+  font-weight: bold;
+  color: #3b92d4;
+}

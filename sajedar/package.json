@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@vendure/admin-ui-plugin": "^2.3.3",
+    "@vendure/asset-server-plugin": "^2.3.3",
+    "@vendure/core": "^2.3.3",
+    "@vendure/email-plugin": "^2.3.3"
+  }
+}

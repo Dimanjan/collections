@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Multi-Line Area Chart with Chart.js</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        #speedChart {
+            background-color: #fdfafa;
+            max-height: 400px;
+            border-radius: 10px;
+        }
+        
+    </style>
+</head>
+<body>
+    <h2>Multi-Line Area Chart: Social Media Metrics</h2>
+    <canvas id="speedChart" width="600" height="400"></canvas>
+
+    <script>
+        var speedCanvas = document.getElementById("speedChart");
+
+        var dataFirst = {
+            label: "Number of Purchases from Post",
+            data: [0, 59, 75, 20, 20, 55, 40],
+            tension: 0.2, // Makes the lines curvy
+            fill: true, // Enables the area fill
+            backgroundColor: 'rgba(255,0,0,0.2)', // Fill color with opacity
+            borderColor: 'rgba(255,0,0,1)', // Line color
+            borderWidth: 3
+        };
+
+        var dataSecond = {
+            label: "Engagement Rate",
+            data: [20, 15, 60, 60, 65, 30, 70],
+            tension: 0.2, // Makes the lines curvy
+            fill: true, // Enables the area fill
+            backgroundColor: 'rgba(255,0,0,0.15)', // Fill color with opacity
+            borderColor: 'rgba(255,0,0,0.85)', // Line color
+            borderWidth: 3,
+        };
+
+        var dataThird = {
+            label: "Impressions",
+            data: [10, 25, 45, 50, 40, 60, 30],
+            tension: 0.2, // Makes the lines curvy
+            fill: true, // Enables the area fill
+            backgroundColor: 'rgba(255,0,0,0.1)', // Fill color with opacity
+            borderColor: 'rgba(255,0,0,0.7)', // Line color
+            borderWidth: 3,
+            hidden: true
+        };
+
+        var speedData = {
+            labels: ["Jan 1", "Jan 2", "Jan 3", "Jan 4", "Jan 5", "Jan 6", "Jan 7"],
+            datasets: [dataFirst, dataSecond, dataThird]
+        };
+
+        var chartOptions = {
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    labels: {
+                        usePointStyle: true, // Makes the legend markers circular
+                        pointStyle: 'circle', // Sets the marker style to circle
+                        boxWidth: 10,
+                        fontColor: 'black'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Date'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Measure'
+                    }
+                }
+            }
+        };
+
+        var lineChart = new Chart(speedCanvas, {
+            type: 'line',
+            data: speedData,
+            options: chartOptions
+        });
+    </script>
+</body>
+</html>

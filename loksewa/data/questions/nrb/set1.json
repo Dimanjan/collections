@@ -1,0 +1,95 @@
+{
+    "title": "Lok Sewa Aayog - Nepal Rastra Bank",
+    "subject": "Economics",
+    "date_asked": "2078/02/17",
+    "time": "3 hours",
+    "full_marks": 100,
+    "pass_marks": "",
+    "questions": {
+      "q_1": {
+        "nepali": "सार्वजनिक खर्च भनेको के हो? नेपालको सार्वजनिक खर्च व्यवस्थापनमा देखिएका समस्याहरु प्रस्तुत गर्नुहोस्।",
+        "english": "What is public expenditure? Present the problems observed in public expenditure management in Nepal.",
+        "weight": "5",
+        "group": "A"
+      },
+      "q_2": {
+        "nepali": "नेपालको विकासमा वैदेशिक सहायता को महत्व प्रकाश पार्नुहोस्।",
+        "english": "Highlight the importance of foreign aid in Nepal's development.",
+        "weight": "5",
+        "group": "A"
+      },
+      "q_3": {
+        "nepali": "नेपालको विकासका लागि घाटा बजेटको आवश्यकता छ भन्ने भाषामा तपाईँ कति सहमत हुनुहुन्छ? आफ्ना तर्क दिनुहोस्।",
+        "english": "Do you agree deficit financing is necessary for Nepal's development? Give your arguments.",
+        "weight": "5",
+        "group": "A"
+      },
+      "q_4": {
+        "nepali": "आर्थिक वृद्धि भनेको के हो? यसको निर्धारकहरूको व्याख्या गर्नुहोस्।",
+        "english": "What is economic growth? Explain its determinants.",
+        "weight": "5",
+        "group": "A"
+      },
+      "q_5": {
+        "nepali": "गरिबी र आय असमानताबीचको सम्बन्ध स्पष्ट पार्दै नेपालको आय असमानता उच्च रहनुको कारणहरू उल्लेङ्ग गर्नुहोस्।",
+        "english": "Explaining the relation between poverty and income inequality, outline the reasons for higher income inequality in Nepal.",
+        "weight": "5",
+        "group": "A"
+      },
+      "q_6": {
+        "nepali": "नेपालमा सार्वजनिक संस्थानको निजीकरणबाट परेको प्रभाव संक्षिप्तमा विश्लेषण गर्नुहोस्।",
+        "english": "Analyze briefly about the impact of privatization of public enterprises in Nepal.",
+        "weight": "5",
+        "group": "A"
+      },
+      "q_7": {
+        "nepali": "द्वैधाधिकारि बजारमा मूल्य निर्धारण कसरी हुन्छ? उदाहरण सहित व्याख्या गर्नुहोस्।",
+        "english": "Explain with the example how price is determined in a duopoly market.",
+        "weight": "5",
+        "group": "A"
+      },
+      "q_8": {
+        "nepali": "डेढवेट लसलाई पूर्ण प्रतिस्पर्धी र एकाधिकारि बजारको सन्दर्भमा व्याख्या गर्नुहोस्।",
+        "english": "Explain the Deadweight Loss in the context of perfect competitive and monopoly market.",
+        "weight": "5",
+        "group": "A"
+      },
+      "q_9": {
+        "nepali": "सरकारले मूल्य सीमा र न्यूनतम समर्थन मूल्य नीति लागु गर्दा बजारमा उत्पन्न परिस्थितिलाई उपयुक्त रेखाङ्कनको सहायता लिएर व्याख्या गर्नुहोस्।",
+        "english": "With the help of an appropriate diagram, explain the impact on the market in different scenarios, when the government introduces the policy of price ceiling and minimum support price.",
+        "weight": "10",
+        "group": "A"
+      },
+      "q_10": {
+        "nepali": "अन्तर्राष्ट्रिय व्यापारको विकासमा विश्व व्यापार संगठनले खेलेको भूमिकालाई प्रकाश पार्नुहोस्।",
+        "english": "Highlight the role of World Trade Organization in the development of international trade.",
+        "weight": "5",
+        "group": "B"
+      },
+      "q_11": {
+        "nepali": "भुक्तानी सन्तुलनको मौद्रिक विश्लेषण भनाइको के भूमिका नेपालको सन्दर्भमा यसको उपयोगताको विश्लेषण गर्नुहोस्।",
+        "english": "Discuss monetary approach to balance of payments and its applicability in Nepal's context.",
+        "weight": "5",
+        "group": "B"
+      },
+      "q_12": {
+        "nepali": "राजस्व र मौद्रिक नीतिमा गरिने परिवर्तनहरूले कसरी अर्थतन्त्रको कार्यमा अन्तरक्रिया गर्छ? IS-LM मोडेलको मद्दत लिएर देखिने परिवर्तन सहित व्याख्या गर्नुहोस्।",
+        "english": "How do changes in fiscal and monetary policy interact in an economy? Explain it with the help of IS-LM model showing appropriate shifts in the diagram.",
+        "weight": "5",
+        "group": "B"
+      },
+      "q_13": {
+        "nepali": "कुल गार्हस्थ उत्पादनको मापन गर्ने खर्च विधि, आय विधि र मूल्य अभिवृद्धि विधिको परिचय दिनुहोस्। साथै, नेपालमा कुल गार्हस्थ उत्पादनको मापनमा देखिएका समस्याहरु विश्लेषण गर्दै समाधानका लागि व्यावहारिक सिफारिसहरु प्रस्तुत गर्नुहोस्।",
+        "english": "Introduce expenditure approach, income approach and value added approach to measure GDP. Also, analyze the problems in GDP computation in Nepal and suggest practical solutions.",
+        "weight": "10",
+        "group": "B"
+      },
+      "q_14": {
+        "nepali": "मौद्रिक तथा सरकारी वित्त नीतिहरुको सम्बन्ध आर्थिक वृद्धि तथा स्थिरताका लागि आवश्यक हुन्छ। तर सरकारी वित्त नीति निर्माण र कार्यान्वयन गर्ने अर्थ मन्त्रालयको कार्यक्षेत्र मौद्रिक नीति निर्माण र कार्यान्वयन गर्ने केन्द्रीय बैंकको जिम्मेवारीसँग तालमेल हुन सधैं सम्भव हुँदैन। माथि उल्लेखित सन्दर्भमा नेपालमा आर्थिक वृद्धि तथा आर्थिक स्थिरता हासिल गर्न कसरी यी नीतिहरु समन्वयमा ल्याउन सकिन्छ?",
+        "english": "Coordination between monetary and fiscal policy is critical for economic growth and stability. However, the mandate of government which conducts fiscal policy may not always synchronize with that of the central bank which conducts monetary policy. In the above mentioned context, how would these policies be coordinated for economic growth and stability? Analyze with reference to Nepal.",
+        "weight": "10",
+        "group": "B"
+      }
+    }
+  }
+  

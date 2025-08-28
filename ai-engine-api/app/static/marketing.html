@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End to End Marketing AI System</title>
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+
+<!-- Link to the separate JavaScript file after the main script -->
+
+    <style>
+        /* ------------------------ General Styles ------------------------ */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+
+        /* ------------------------ Header ------------------------ */
+        .header {
+            background-color: #d42322;
+            color: white;
+            padding: 20px;
+            position: relative;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+        }
+
+        .help-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ------------------------ Main Section ------------------------ */
+        .main {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        /* Step Navigator */
+        .step-navigator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 2px solid #ccc;
+            cursor: pointer;
+            position: relative;
+            transition: border-bottom 0.3s, font-weight 0.3s;
+        }
+
+        /* Progress Indicator (Red Line) */
+        .step::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #d42322;
+            transition: width 0.3s;
+        }
+
+        .step.active::after,
+        .step.completed::after {
+            width: 100%;
+        }
+
+        .step.active {
+            font-weight: bold;
+        }
+
+        .step.completed {
+            font-weight: bold;
+        }
+
+        /* Content Wrapper for Step Content and Updates Panel */
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Step Content */
+        .step-content {
+            flex: 2;
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            min-width: 300px;
+        }
+
+        /* Updates Panel */
+        .updates-panel {
+            flex: 1;
+            background-color: #fafafa;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            min-width: 200px;
+        }
+
+        .updates-panel h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        #updates-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #updates-list li {
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .action-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        #prev-btn {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        #prev-btn:hover:not(:disabled) {
+            background-color: #e0e0e0;
+        }
+
+        #next-btn {
+            background-color: #d42322;
+            color: white;
+        }
+
+        #next-btn:hover:not(:disabled) {
+            background-color: #e5533d;
+        }
+
+        #cancel-btn {
+            background-color: #d42322;
+            color: white;
+        }
+
+        #cancel-btn:hover {
+            background-color: #e5533d;
+        }
+
+        #prev-btn:disabled,
+        #next-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* ------------------------ Step Block ------------------------ */
+        .step-block h2 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .input-section,
+        .output-section {
+            margin-bottom: 15px;
+        }
+
+        .input-section label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .input-section input,
+        .input-section textarea,
+        .input-section select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .output-section {
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .output-section ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .output-section a {
+            color: #d42322;
+            text-decoration: none;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .output-section a:hover {
+            text-decoration: underline;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            background-color: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            height: 10px;
+            display: none;
+            margin-top: 10px;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background-color: #d42322;
+            transition: width 0.3s;
+        }
+
+        /* ------------------------ Footer ------------------------ */
+        .footer {
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .footer a {
+            color: #d42322;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ------------------------ Responsive Design ------------------------ */
+        @media (max-width: 900px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+
+            .step-content, .updates-panel {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .step-navigator {
+                flex-direction: column;
+            }
+
+            .step {
+                padding: 10px 0;
+                border-bottom: 1px solid #ccc;
+            }
+
+            .step:last-child {
+                border-bottom: none;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-buttons button {
+                width: 100%;
+            }
+        }
+
+        /* ------------------------ Checkbox Styles ------------------------ */
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* Design Graphics Styles */
+        .design-graphics-section {
+            margin-bottom: 30px;
+        }
+
+        .template-selector {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .template-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            padding: 10px;
+            border-radius: 5px;
+            transition: border 0.3s;
+        }
+
+        .template-item.selected {
+            border-color: #d42322;
+        }
+
+        .template-item img {
+            width: 100px;
+            height: auto;
+            margin-right: 15px;
+            border-radius: 5px;
+        }
+
+        .generated-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .generated-images img {
+            width: 150px;
+            height: auto;
+            border: 3px solid transparent;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: border 0.3s;
+        }
+
+        .generated-images img.selected {
+            border-color: #d42322;
+        }
+
+        .compose-email-section {
+            margin-bottom: 30px;
+        }
+
+        /* Quill Editor Styles */
+        .quill-editor {
+            height: 300px;
+        }
+
+        /* Preview Styles */
+        .email-preview {
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            background-color: #fff;
+        }
+
+        /* Drag and Drop Styles */
+        .draggable {
+            cursor: move;
+        }
+
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+
+</head>
+<body>
+    <!-- ------------------------ Header ------------------------ -->
+    <header class="header">
+        <h1>End to End Marketing AI System</h1>
+        <p>Your dedicated partner in enhancing marketing strategies for fast food and casual dining restaurants.</p>
+        <button class="help-button" title="Help">?</button>
+    </header>
+
+    <!-- ------------------------ Main Workflow Section ------------------------ -->
+    <main class="main">
+        <!-- Step Navigator -->
+        <div class="step-navigator">
+            <div class="step active" data-step="1" data-completed="false">1. Research</div>
+            <div class="step" data-step="2" data-completed="false">2. Set Goals</div>
+            <div class="step" data-step="3" data-completed="false">3. Define Strategy</div>
+            <div class="step" data-step="4" data-completed="false">4. Marketing Materials</div>
+            <div class="step" data-step="5" data-completed="false">5. Execute & Optimize</div>
+        </div>
+
+        <!-- Content Wrapper for Step Content and Updates Panel -->
+        <div class="content-wrapper">
+            <!-- Active Step Block -->
+            <div class="step-content" id="step-content">
+                <!-- Dynamic content will be injected here -->
+            </div>
+
+            <!-- Updates Panel -->
+            <div class="updates-panel" id="updates-panel">
+                <h3>Updates</h3>
+                <ul id="updates-list">
+                    <!-- Updates will be appended here -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn" disabled>Next</button>
+            <button id="cancel-btn">Cancel</button>
+        </div>
+    </main>
+
+    <!-- ------------------------ Footer ------------------------ -->
+    <footer class="footer">
+        <p>&copy; 2024 Restronaut.AI | <a href="#">Documentation</a> | <a href="#">Contact</a></p>
+    </footer>
+
+    <!-- ------------------------ Templates for Steps ------------------------ -->
+    <template id="step-template">
+        <div class="step-block">
+            <h2 class="step-title"></h2>
+            <div class="input-section"></div>
+            <div class="output-section"></div>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ------------------------ JavaScript ------------------------ -->
+    <script>
+        // ------------------------ Step Definitions ------------------------
+        const steps = [
+            {
+                id: 1,
+                title: "Research Agent",
+                render: renderResearchStep,
+                apiEndpoint: "/api/research",
+                expects: "suggestions"
+            },
+            {
+                id: 2,
+                title: "Setting Goal AI",
+                render: renderGoalStep,
+                apiEndpoint: "/api/set-goal",
+                expects: "recommendedGoals"
+            },
+            {
+                id: 3,
+                title: "Define Strategy",
+                render: renderStrategyStep,
+                apiEndpoint: "/api/define-strategy",
+                expects: "strategyRecommendations"
+            },
+            {
+                id: 4,
+                title: "Marketing Materials",
+                render: renderMaterialsStep,
+                apiEndpoint: "/api/prepare-materials",
+                expects: "marketingAssets"
+            },
+            {
+                id: 5,
+                title: "Execute & Optimize",
+                render: renderExecuteStep,
+                apiEndpoint: "/api/execute",
+                expects: "executionStatus"
+            }
+        ];
+
+        let currentStep = 0;
+
+        // ------------------------ Initialization ------------------------
+        document.addEventListener("DOMContentLoaded", () => {
+            loadStep(currentStep);
+            document.getElementById("next-btn").addEventListener("click", nextStep);
+            document.getElementById("prev-btn").addEventListener("click", prevStep);
+            document.getElementById("cancel-btn").addEventListener("click", cancelProcess);
+            document.querySelector(".help-button").addEventListener("click", showHelp);
+            document.querySelectorAll(".step-navigator .step").forEach(stepEl => {
+                stepEl.addEventListener("click", () => {
+                    const stepNumber = parseInt(stepEl.getAttribute("data-step")) - 1;
+                    currentStep = stepNumber;
+                    loadStep(currentStep);
+                });
+            });
+        });
+
+        // ------------------------ Step Loading ------------------------
+        function loadStep(index) {
+            updateStepNavigator(index);
+            const stepContent = document.getElementById("step-content");
+            stepContent.innerHTML = ""; // Clear previous content
+
+            const step = steps[index];
+            const template = document.getElementById("step-template").content.cloneNode(true);
+            const stepBlock = template.querySelector(".step-block");
+            stepBlock.querySelector(".step-title").innerText = step.title;
+            step.render(stepBlock.querySelector(".input-section"), stepBlock.querySelector(".output-section"));
+
+            stepContent.appendChild(template);
+
+            // Enable/Disable buttons
+            document.getElementById("prev-btn").disabled = index === 0;
+            document.getElementById("next-btn").disabled = true;
+
+            // Add event listeners for form submission or actions
+            addStepEventListeners(step, index);
+        }
+
+        // ------------------------ Step Navigator Update ------------------------
+        function updateStepNavigator(index) {
+            const stepElements = document.querySelectorAll(".step-navigator .step");
+            stepElements.forEach((el, i) => {
+                if (i < index) {
+                    el.classList.add("completed");
+                    el.setAttribute("data-completed", "true");
+                } else {
+                    el.classList.remove("completed");
+                    el.setAttribute("data-completed", "false");
+                }
+
+                if (i === index) {
+                    el.classList.add("active");
+                } else {
+                    el.classList.remove("active");
+                }
+            });
+        }
+
+        // ------------------------ Navigation Functions ------------------------
+        function nextStep() {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                loadStep(currentStep);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                loadStep(currentStep);
+            }
+        }
+
+        function cancelProcess() {
+            if (confirm("Are you sure you want to cancel the process?")) {
+                // Reset to first step
+                currentStep = 0;
+                loadStep(currentStep);
+                clearUpdates();
+            }
+        }
+
+        // ------------------------ Help Modal (Placeholder) ------------------------
+        function showHelp() {
+            alert("Help is not implemented yet.");
+        }
+
+        // ------------------------ Updates Panel Functions ------------------------
+        function addUpdate(message) {
+            const updatesList = document.getElementById("updates-list");
+            const li = document.createElement("li");
+            li.innerText = message;
+            updatesList.appendChild(li);
+            updatesList.scrollTop = updatesList.scrollHeight;
+        }
+
+        function clearUpdates() {
+            const updatesList = document.getElementById("updates-list");
+            updatesList.innerHTML = "";
+        }
+
+        // ------------------------ Step Event Listeners ------------------------
+        function addStepEventListeners(step, index) {
+            const actionButtons = document.querySelectorAll(".action-buttons button");
+            const nextBtn = document.getElementById("next-btn");
+
+            // Depending on the step, set up the form or action triggers
+            if (index === 0) {
+                // Research Agent Step
+                const analyzeBtn = document.getElementById("analyze-btn");
+                analyzeBtn.addEventListener("click", () => {
+                    executeStep(step, index);
+                });
+            } else if (index === 1) {
+                // Setting Goal AI Step
+                const submitGoalBtn = document.getElementById("submit-goal-btn");
+                submitGoalBtn.addEventListener("click", () => {
+                    executeStep(step, index);
+                });
+            } else if (index === 2) {
+                // Define Strategy Step
+                const submitStrategyBtn = document.getElementById("submit-strategy-btn");
+                submitStrategyBtn.addEventListener("click", () => {
+                    executeStep(step, index);
+                });
+            } else if (index === 3) {
+                // Marketing Materials Step
+                const generateMaterialsBtn = document.getElementById("generate-materials-btn");
+                generateMaterialsBtn.addEventListener("click", () => {
+                    executeStep(step, index);
+                });
+            } else if (index === 4) {
+                // Execute & Optimize Step
+                const executeCampaignBtn = document.getElementById("execute-campaign-btn");
+                executeCampaignBtn.addEventListener("click", () => {
+                    executeStep(step, index);
+                });
+            }
+        }
+
+        // ------------------------ Step Execution ------------------------
+        function executeStep(step, index) {
+            const progressBar = document.querySelector(".progress-bar");
+            const progress = document.querySelector(".progress");
+            const nextBtn = document.getElementById("next-btn");
+
+            // Show progress bar
+            progressBar.style.display = "block";
+            progress.style.width = "0%";
+
+            // Add update
+            addUpdate(`Starting ${step.title}...`);
+
+            // Simulate progress
+            let progressInterval = setInterval(() => {
+                let width = parseInt(progress.style.width);
+                if (width >= 90) {
+                    clearInterval(progressInterval);
+                } else {
+                    progress.style.width = width + 10 + "%";
+                }
+            }, 300);
+
+            // Gather input data
+            let data = {};
+            if (index === 0) {
+                // Multiple database selection
+                const selectedDatabases = Array.from(document.querySelectorAll("input[name='database']:checked")).map(cb => cb.value);
+                data = {
+                    databases: selectedDatabases
+                };
+            } else if (index === 1) {
+                data = {
+                    goal: document.getElementById("goal-input").value
+                };
+            } else if (index === 2) {
+                data = {
+                    productDetails: document.getElementById("product-details").value,
+                    valueProposition: document.getElementById("value-proposition").value,
+                    pricingStrategy: document.getElementById("pricing-strategy").value,
+                    distributionChannel: document.getElementById("distribution-channel").value
+                };
+            } else if (index === 3) {
+                data = {
+                    useAI: document.getElementById("use-ai-toggle").checked
+                    // Additional data if needed
+                };
+            } else if (index === 4) {
+                data = {
+                    platforms: document.getElementById("platforms-select").value,
+                    schedule: document.getElementById("schedule-input").value
+                };
+            }
+
+            // Validate input for Research Agent step
+            if (index === 0 && data.databases.length === 0) {
+                alert("Please select at least one database to analyze.");
+                progressBar.style.display = "none";
+                progress.style.width = "0%";
+                clearInterval(progressInterval);
+                return;
+            }
+
+            // Make API call
+            fetch(step.apiEndpoint, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Server responded with status ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(result => {
+                clearInterval(progressInterval);
+                progress.style.width = "100%";
+                addUpdate(`${step.title} completed.`);
+                displayOutput(step, result);
+                nextBtn.disabled = false;
+
+                // Mark step as completed
+                markStepAsCompleted(index);
+            })
+            .catch(error => {
+                clearInterval(progressInterval);
+                progressBar.style.display = "none";
+                progress.style.width = "0%";
+                addUpdate(`Error in ${step.title}: ${error.message}`);
+                alert(`Failed to complete ${step.title}. Please try again.`);
+            });
+        }
+
+        // ------------------------ Output Display ------------------------
+        function displayOutput(step, data) {
+            const outputSection = document.querySelector(".output-section");
+            outputSection.innerHTML = "";
+
+            if (step.id === 1) {
+                // Research Agent Output
+                if (data.suggestions && data.suggestions.length > 0) {
+                    const ul = document.createElement("ul");
+                    data.suggestions.forEach(item => {
+                        const li = document.createElement("li");
+                        li.innerText = item;
+                        ul.appendChild(li);
+                    });
+                    outputSection.appendChild(ul);
+                } else {
+                    const noData = document.createElement("p");
+                    noData.innerText = "No suggestions available.";
+                    outputSection.appendChild(noData);
+                }
+            } else if (step.id === 2) {
+                // Setting Goal AI Output
+                if (data.recommendedGoals && data.recommendedGoals.length > 0) {
+                    const ul = document.createElement("ul");
+                    data.recommendedGoals.forEach(goal => {
+                        const li = document.createElement("li");
+                        li.innerText = goal;
+                        ul.appendChild(li);
+                    });
+                    outputSection.appendChild(ul);
+                } else {
+                    const noData = document.createElement("p");
+                    noData.innerText = "No recommended goals available.";
+                    outputSection.appendChild(noData);
+                }
+            } else if (step.id === 3) {
+                // Define Strategy Output
+                if (data.strategyRecommendations && data.strategyRecommendations.length > 0) {
+                    const ul = document.createElement("ul");
+                    data.strategyRecommendations.forEach(strategy => {
+                        const li = document.createElement("li");
+                        li.innerText = strategy;
+                        ul.appendChild(li);
+                    });
+                    outputSection.appendChild(ul);
+                } else {
+                    const noData = document.createElement("p");
+                    noData.innerText = "No strategy recommendations available.";
+                    outputSection.appendChild(noData);
+                }
+            } else if (step.id === 4) {
+                // Marketing Materials Output
+                if (data.marketingAssets && data.marketingAssets.length > 0) {
+                    const downloads = document.createElement("div");
+                    data.marketingAssets.forEach(asset => {
+                        const link = document.createElement("a");
+                        link.href = asset.url;
+                        link.download = asset.name;
+                        link.innerText = `Download ${asset.name}`;
+                        downloads.appendChild(link);
+                    });
+                    outputSection.appendChild(downloads);
+                } else {
+                    const noData = document.createElement("p");
+                    noData.innerText = "No marketing assets available.";
+                    outputSection.appendChild(noData);
+                }
+            } else if (step.id === 5) {
+                // Execute & Optimize Output
+                if (data.executionStatus) {
+                    const status = document.createElement("p");
+                    status.innerText = data.executionStatus;
+                    outputSection.appendChild(status);
+                } else {
+                    const noData = document.createElement("p");
+                    noData.innerText = "No execution status available.";
+                    outputSection.appendChild(noData);
+                }
+            }
+
+            // Hide progress bar after completion
+            const progressBar = document.querySelector(".progress-bar");
+            progressBar.style.display = "none";
+        }
+
+        // ------------------------ Step Renderers ------------------------
+        function renderResearchStep(inputSection, outputSection) {
+            // Input: Multiple database selection using checkboxes
+            const label = document.createElement("label");
+            label.innerText = "Select Databases to Analyze:";
+            inputSection.appendChild(label);
+
+            const checkboxGroup = document.createElement("div");
+            checkboxGroup.classList.add("checkbox-group");
+
+            const databases = ["SalesDB", "CustomerDB", "InventoryDB", "MarketingDB", "EmployeeDB"];
+            databases.forEach(db => {
+                const checkboxLabel = document.createElement("label");
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.name = "database";
+                checkbox.value = db;
+                checkboxLabel.appendChild(checkbox);
+                checkboxLabel.appendChild(document.createTextNode(db));
+                checkboxGroup.appendChild(checkboxLabel);
+            });
+
+            inputSection.appendChild(checkboxGroup);
+
+            // Action Button
+            const analyzeBtn = document.createElement("button");
+            analyzeBtn.id = "analyze-btn";
+            analyzeBtn.innerText = "Analyze";
+            analyzeBtn.style.padding = "10px 20px";
+            analyzeBtn.style.backgroundColor = "#d42322";
+            analyzeBtn.style.color = "white";
+            analyzeBtn.style.border = "none";
+            analyzeBtn.style.borderRadius = "5px";
+            analyzeBtn.style.cursor = "pointer";
+            analyzeBtn.style.marginTop = "10px";
+            analyzeBtn.style.fontSize = "14px";
+            inputSection.appendChild(analyzeBtn);
+        }
+
+        function renderGoalStep(inputSection, outputSection) {
+            // Input: Predefined goals or custom goal
+            const label = document.createElement("label");
+            label.innerText = "Set Your Goal:";
+            const input = document.createElement("input");
+            input.type = "text";
+            input.id = "goal-input";
+            input.placeholder = "e.g., Increase sales by 20%";
+            inputSection.appendChild(label);
+            inputSection.appendChild(input);
+
+            // Action Button
+            const submitBtn = document.createElement("button");
+            submitBtn.id = "submit-goal-btn";
+            submitBtn.innerText = "Submit Goal";
+            submitBtn.style.padding = "10px 20px";
+            submitBtn.style.backgroundColor = "#d42322";
+            submitBtn.style.color = "white";
+            submitBtn.style.border = "none";
+            submitBtn.style.borderRadius = "5px";
+            submitBtn.style.cursor = "pointer";
+            submitBtn.style.marginTop = "10px";
+            submitBtn.style.fontSize = "14px";
+            inputSection.appendChild(submitBtn);
+        }
+
+        function renderStrategyStep(inputSection, outputSection) {
+            // Input: Editable fields for strategy components
+            const fields = [
+                { label: "Product Details", id: "product-details", type: "textarea" },
+                { label: "Value Proposition", id: "value-proposition", type: "textarea" },
+                { label: "Pricing Strategy", id: "pricing-strategy", type: "textarea" },
+                { label: "Distribution Channel", id: "distribution-channel", type: "textarea" }
+            ];
+
+            fields.forEach(field => {
+                const label = document.createElement("label");
+                label.innerText = field.label + ":";
+                const input = field.type === "textarea" ? document.createElement("textarea") : document.createElement("input");
+                input.id = field.id;
+                input.rows = 3;
+                input.style.resize = "vertical";
+                inputSection.appendChild(label);
+                inputSection.appendChild(input);
+            });
+
+            // Action Button
+            const submitBtn = document.createElement("button");
+            submitBtn.id = "submit-strategy-btn";
+            submitBtn.innerText = "Submit Strategy";
+            submitBtn.style.padding = "10px 20px";
+            submitBtn.style.backgroundColor = "#d42322";
+            submitBtn.style.color = "white";
+            submitBtn.style.border = "none";
+            submitBtn.style.borderRadius = "5px";
+            submitBtn.style.cursor = "pointer";
+            submitBtn.style.marginTop = "10px";
+            submitBtn.style.fontSize = "14px";
+            inputSection.appendChild(submitBtn);
+        }
+
+        // ------------------------ Step Renderers ------------------------
+function renderMaterialsStep(inputSection, outputSection) {
+    // Render Design Graphics Section
+    renderDesignGraphics(inputSection);
+
+    // Render Compose Email Section
+    renderComposeEmail(inputSection);
+
+    // Action Button for Materials Step
+    const generateMaterialsBtn = document.createElement("button");
+    generateMaterialsBtn.id = "generate-materials-btn";
+    generateMaterialsBtn.innerText = "Generate Marketing Materials";
+    generateMaterialsBtn.style.padding = "10px 20px";
+    generateMaterialsBtn.style.backgroundColor = "#d42322";
+    generateMaterialsBtn.style.color = "white";
+    generateMaterialsBtn.style.border = "none";
+    generateMaterialsBtn.style.borderRadius = "5px";
+    generateMaterialsBtn.style.cursor = "pointer";
+    generateMaterialsBtn.style.marginTop = "10px";
+    generateMaterialsBtn.style.fontSize = "14px";
+    inputSection.appendChild(generateMaterialsBtn);
+
+    // Event Listener for Generate Materials Button
+    generateMaterialsBtn.addEventListener("click", () => {
+        // Collect necessary data from Design Graphics and Compose Email sections
+        // For example, selected images and email content
+
+        // This is a placeholder for actual implementation
+        alert("Marketing materials generated successfully!");
+    });
+}
+
+
+        function renderExecuteStep(inputSection, outputSection) {
+            // Input: Execution preferences
+            const platformsLabel = document.createElement("label");
+            platformsLabel.innerText = "Select Platforms:";
+            const platformsSelect = document.createElement("select");
+            platformsSelect.id = "platforms-select";
+            ["Facebook", "Instagram", "Twitter"].forEach(platform => {
+                const option = document.createElement("option");
+                option.value = platform;
+                option.innerText = platform;
+                platformsSelect.appendChild(option);
+            });
+            inputSection.appendChild(platformsLabel);
+            inputSection.appendChild(platformsSelect);
+
+            const scheduleLabel = document.createElement("label");
+            scheduleLabel.innerText = "Schedule:";
+            const scheduleInput = document.createElement("input");
+            scheduleInput.type = "datetime-local";
+            scheduleInput.id = "schedule-input";
+            inputSection.appendChild(scheduleLabel);
+            inputSection.appendChild(scheduleInput);
+
+            // Action Button
+            const executeBtn = document.createElement("button");
+            executeBtn.id = "execute-campaign-btn";
+            executeBtn.innerText = "Execute Campaign";
+            executeBtn.style.padding = "10px 20px";
+            executeBtn.style.backgroundColor = "#d42322";
+            executeBtn.style.color = "white";
+            executeBtn.style.border = "none";
+            executeBtn.style.borderRadius = "5px";
+            executeBtn.style.cursor = "pointer";
+            executeBtn.style.marginTop = "10px";
+            executeBtn.style.fontSize = "14px";
+            inputSection.appendChild(executeBtn);
+        }
+
+        // ------------------------ Mark Step as Completed ------------------------
+        function markStepAsCompleted(index) {
+            const stepElements = document.querySelectorAll(".step-navigator .step");
+            if (index < stepElements.length) {
+                stepElements[index].classList.add("completed");
+                stepElements[index].setAttribute("data-completed", "true");
+            }
+        }
+    </script>
+
+
+    
+    <script src="/static/marketing-materials.js"></script>
+
+</body>
+</html>

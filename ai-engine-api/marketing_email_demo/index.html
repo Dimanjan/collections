@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Marketing Email</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            font-weight: bold;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-group textarea {
+            height: 150px;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        /* Output area styling */
+        .response textarea {
+            width: 100%;
+            height: 200px;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical; /* Allows the user to resize the box vertically */
+            white-space: pre-wrap; /* Ensures text wraps within the box */
+            word-wrap: break-word; /* Breaks long words if necessary */
+            overflow-y: auto; /* Enables vertical scroll if content overflows */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Generate Marketing Email</h1>
+    <form id="emailForm">
+        <div class="form-group">
+            <label for="customerName">Customer Name:</label>
+            <input type="text" id="customerName" name="customerName" value="Mr D" required>
+        </div>
+        <div class="form-group">
+            <label for="customerBehavior">Customer Behavior:</label>
+            <textarea id="customerBehavior" name="customerBehavior" required>
+has recently purchased a smartwatch and has been browsing for fitness accessories.
+            </textarea>        
+        </div>
+        <div class="form-group">
+            <label for="recommendedProducts">Recommended Products (comma separated):</label>
+            <input type="text" id="recommendedProducts" name="recommendedProducts" value="Running Shoes, Yoga Mat, Wireless Earbuds" required>
+        </div>
+        <button type="submit" class="btn">Generate Marketing Email</button>
+    </form>
+
+    <div id="responseContainer" class="response" style="display:none;">
+        <h3>Marketing Email:</h3>
+        <textarea id="marketingEmail" readonly></textarea>
+    </div>
+</div>
+
+<script>
+    document.getElementById("emailForm").addEventListener("submit", async function(event) {
+        event.preventDefault();  // Prevent form submission
+
+        // Get form values
+        const customerName = document.getElementById("customerName").value;
+        const customerBehavior = document.getElementById("customerBehavior").value;
+        const recommendedProducts = document.getElementById("recommendedProducts").value.split(',').map(product => product.trim());
+
+        // Prepare the request payload
+        const data = {
+            customer_name: customerName,
+            customer_behavior: customerBehavior,
+            recommended_products: recommendedProducts
+        };
+
+        try {
+            const response = await fetch('http://devtgisales.restronaut.ai:8000/generate-marketing-email/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const result = await response.json();
+            document.getElementById("marketingEmail").textContent = result.marketing_email;
+            document.getElementById("responseContainer").style.display = 'block'; // Show the response container
+
+        } catch (error) {
+            console.error("Error:", error);
+            alert("There was an error generating the marketing email. Please try again.");
+        }
+    });
+</script>
+
+</body>
+</html>

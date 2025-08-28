@@ -1,0 +1,27 @@
+[
+    {
+        "templateId": "template1",
+        "mainImagePrompt": "A vibrant fast-food restaurant interior",
+        "graphicsCopy": {
+            "title": "Vibrant Fast-Food",
+            "description": "Showcase your fast-food restaurant with a lively and inviting interior."
+        },
+        "additionalInfo": {
+            "colorScheme": "Red and Yellow",
+            "elements": ["Counter", "Seating Area", "Lighting"]
+        }
+    },
+    {
+        "templateId": "template2",
+        "mainImagePrompt": "Cozy casual dining outdoor setup",
+        "graphicsCopy": {
+            "title": "Cozy Outdoor Dining",
+            "description": "Highlight your outdoor casual dining area with comfortable seating and ambient lighting."
+        },
+        "additionalInfo": {
+            "colorScheme": "Green and Brown",
+            "elements": ["Tables", "Umbrellas", "Plants"]
+        }
+    }
+    // Add more templates as needed
+]
